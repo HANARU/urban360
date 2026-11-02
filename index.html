@@ -6,6 +6,8 @@
   <meta name="keywords" content="Synthetic Data Generation, Panoramic Depth Estimation, Equirectangular Projection">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Urban360</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <!-- Open Graph / Facebook / Kakao / Slack -->
   <meta property="og:type" content="website">
@@ -25,7 +27,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   
-  <link rel="stylesheet" href="assets/landing.css?v=20261005">
+  <link rel="stylesheet" href="assets/landing.css?v=20261102b">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
           <h1 class="title is-2 publication-title">Urban360: A Panoramic Synthetic Data Generation Pipeline with FP16 Geometric Ground Truth</h1>
           
           <div class="is-size-4 publication-authors" style="margin-bottom: 10px;">
-            <span class="author-block has-text-weight-bold has-text-success">Accepted at AsiaSim 2026</span>
+            <span class="author-block award-badge"><i class="fas fa-trophy" aria-hidden="true"></i> Best Paper Award &middot; AsiaSim 2026</span>
           </div>
 
           <div class="is-size-5 publication-authors">
@@ -134,7 +136,7 @@
 </section>
 
 <!-- How the Plugin Works -->
-<section class="section" style="padding-bottom: 0;">
+<section class="section">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-full-width">
@@ -333,7 +335,7 @@
           <h3 class="title is-5 mt-5">Table 2. Fine-tuning on Helvipad outdoor (n = 5,022).</h3>
           <p class="is-size-7 mb-2">AbsRel/RMSE lower is better, &delta; higher is better. Bold marks the best value per metric within each model.</p>
           <div class="table-container">
-            <table>
+            <table class="results-table">
               <thead>
                 <tr>
                   <th>Model</th>
