@@ -59,7 +59,50 @@
         <!-- 4. Configuration -->
         <div class="section-block" id="configuration">
           <h2>Configuration Parameters</h2>
-          <p>Capture settings are made on the three pages of the <strong>Capture Tool</strong> and take effect when you press Apply Settings. The same values are stored in <strong>Project Settings &gt; Plugins &gt; Urban360</strong>, where a few have a different name, given in parentheses below. The Lighting Standard and the weather adjustments are on the neighbouring page, <strong>Urban360 Calibration</strong>; the weather adjustments also appear under Calibration on the Env page.</p>
+          <p>Capture settings are made on the three pages (<strong>Environment</strong>, <strong>Points</strong> and <strong>Capture</strong>) of the <strong>Urban360</strong> tab and take effect when you press Apply Settings. The same values are stored in <strong>Project Settings &gt; Plugins &gt; Urban360</strong>, where a few have a different name, given in parentheses below. The Lighting Standard and the weather adjustments are on the neighbouring page, <strong>Urban360 Calibration</strong>; the weather adjustments also appear under <strong>Calibration (for a new outdoor level)</strong> on the Environment page.</p>
+
+          <h3>Top of the tab (all pages)</h3>
+          <table>
+            <thead>
+              <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Preset</strong></td>
+                <td>Derived from current settings (e.g. <code>Outdoor (v2)</code>)</td>
+                <td>Choices: <code>Outdoor (v2)</code>, <code>Outdoor Auto-Exposure</code>, <code>Indoor</code>, <code>Real-Camera Match</code> and <code>Custom</code>. Stages a bundle of settings without changing the level until you press Apply Settings; changing any covered setting to a non-matching value switches to <code>Custom</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Environment page</h3>
+          <table>
+            <thead>
+              <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Light source</strong></td>
+                <td><code>Plugin environment</code> (or level setting)</td>
+                <td><code>Plugin environment</code> hides the level's sky and lights it with the Lighting Standard. <code>Level's own lighting</code> keeps the level's own lights and baked lightmaps. Saved per map in Project Settings when applied.</td>
+              </tr>
+              <tr>
+                <td><strong>Time of day</strong></td>
+                <td><code>Day</code></td>
+                <td><code>Day</code> or <code>Night</code>. Shown only with <code>Plugin environment</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Weather</strong></td>
+                <td><code>None</code></td>
+                <td><code>None</code>, <code>Rain</code>, <code>Snow</code> or <code>Fog</code>. Shown only with <code>Plugin environment</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Fog visibility</strong> (Fog Visibility)</td>
+                <td><code>300&nbsp;m</code> (<code>Medium</code>)</td>
+                <td>Shown only when Weather is <code>Fog</code>. Meteorological optical range in fog (50&ndash;2000 m), with presets <code>Light (600 m)</code>, <code>Medium (300 m)</code> and <code>Dense (150 m)</code>.</td>
+              </tr>
+            </tbody>
+          </table>
 
           <h3>Points page</h3>
           <table>
@@ -68,19 +111,54 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>Place points</strong></td>
+                <td><code>Road spline</code></td>
+                <td><code>Road spline</code> or <code>Floor grid</code>. Window-only (resets to <code>Road spline</code> when the tab reopens).</td>
+              </tr>
+              <tr>
                 <td><strong>Spline Spacing</strong> (Step Size)</td>
                 <td><code>500&nbsp;cm</code></td>
-                <td>Distance between points along each road spline. Must be at least 1 cm.</td>
+                <td>Distance between points along each road spline (<code>200&nbsp;cm</code> with the <code>Indoor</code> preset). Must be at least 1 cm.</td>
               </tr>
               <tr>
                 <td><strong>Road Width</strong></td>
-                <td><code>1000&nbsp;cm</code></td>
-                <td>Width across which points are spread. Set for each spline.</td>
+                <td><code>1000&nbsp;cm</code> (outdoor) / <code>200&nbsp;cm</code> (indoor)</td>
+                <td>Width across which points are spread. Editable when a road spline is selected in the level and applied immediately to that spline.</td>
+              </tr>
+              <tr>
+                <td><strong>Heading</strong> (Point Heading)</td>
+                <td><code>Random (v2)</code></td>
+                <td>Choices: <code>Random (v2)</code>, <code>Along the spline</code>, <code>Against the spline</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Across the road</strong> (Across the Road)</td>
+                <td><code>Random (v2)</code></td>
+                <td>Choices: <code>Random (v2)</code>, <code>Even lanes</code>, <code>Center line</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Area</strong></td>
+                <td><code>Whole level</code></td>
+                <td>Floor grid only. Choices: <code>Whole level</code> or <code>Selected area volumes</code>. Window-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Grid Spacing</strong></td>
+                <td><code>250&nbsp;cm</code></td>
+                <td>Floor grid only. Spacing between candidate grid columns (25&ndash;5000 cm). Window-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Wall Clearance</strong></td>
+                <td><code>50&nbsp;cm</code></td>
+                <td>Floor grid only. Minimum clearance around the camera (0&ndash;500 cm). Window-only.</td>
+              </tr>
+              <tr>
+                <td><strong>Max Points</strong></td>
+                <td><code>0</code> (<code>0 = all</code>)</td>
+                <td>Floor grid only. Maximum number of points to keep (0&ndash;100000; 0 keeps all). Window-only.</td>
               </tr>
               <tr>
                 <td><strong>Safety Radius</strong></td>
                 <td><code>35&nbsp;cm</code></td>
-                <td>A point with a wall, tree or other obstacle within this radius is dropped.</td>
+                <td>A point with a wall, tree or other obstacle within this radius is dropped (0&ndash;1000 cm).</td>
               </tr>
             </tbody>
           </table>
@@ -92,48 +170,14 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>RGB / Depth / Normal / Semantic</strong> (Capture Color / Depth / Normal / Semantic)</td>
-                <td>RGB and Depth on; Normal and Semantic off</td>
-                <td>Which images to write, listed under Capture Mode, where All ticks every type. At least one must be on.</td>
-              </tr>
-              <tr>
-                <td><strong>Capture Stereo</strong> (Capture Type)</td>
-                <td><code>Stereo</code></td>
-                <td>Stereo writes both eyes into one file. Mono writes one eye from the rig center and takes about half the time.</td>
-              </tr>
-              <tr>
-                <td><strong>Capture Count</strong></td>
-                <td><code>Single</code></td>
-                <td>Single captures one image per point. Group captures a nine-node cluster around it, which takes nine times the data and the time.</td>
-              </tr>
-              <tr>
-                <td><strong>Camera Height</strong> (Capture Height)</td>
-                <td><code>160&nbsp;cm</code></td>
-                <td>Camera height above the actual ground under the point, measured again for every point.</td>
-              </tr>
-              <tr>
-                <td><strong>Local Step</strong> (Grid Distance)</td>
-                <td><code>10&nbsp;cm</code></td>
-                <td>Spacing of the Group cluster. Unused with Single.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>Env page</h3>
-          <table>
-            <thead>
-              <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Time of Day / Weather</strong></td>
-                <td><code>Day</code> / <code>None</code></td>
-                <td>Day or Night. The weather list offers None, Rain, Snow and Fog.</td>
-              </tr>
-              <tr>
                 <td><strong>Env Name</strong> (Environment Name)</td>
                 <td><code>Default</code></td>
                 <td>Name of the output folder. If it names a time of day or a weather, such as <code>Day_Clear</code>, Setup &amp; Verify checks that it matches the condition applied.</td>
+              </tr>
+              <tr>
+                <td><strong>Folder</strong> (Root Data Path)</td>
+                <td><code>&lt;Project&gt;/Saved/Urban360Data</code></td>
+                <td>Output root, chosen with <strong>Browse...</strong>.</td>
               </tr>
               <tr>
                 <td><strong>Start Index</strong></td>
@@ -141,14 +185,44 @@
                 <td>First SceneID a run captures, which is how a stopped run is resumed. New points are numbered from it as well.</td>
               </tr>
               <tr>
-                <td><strong>Current Path</strong> (Root Data Path)</td>
-                <td><code>&lt;Project&gt;/Saved/Urban360Data</code></td>
-                <td>Output root, chosen with Browse Path.</td>
+                <td><strong>Colour exposure</strong> (Apply Exposure)</td>
+                <td><code>Fixed (v1, v2)</code></td>
+                <td><code>Fixed (v1, v2)</code> renders at fixed exposure 1.0; <code>Auto (follows the scene)</code> meters each panorama to mid-grey.</td>
+              </tr>
+              <tr>
+                <td><strong>Capture</strong> (Capture Type)</td>
+                <td><code>Stereo</code></td>
+                <td><code>Stereo</code> writes both eyes into one file. <code>Mono</code> writes one eye from the rig center and takes about half the time.</td>
               </tr>
               <tr>
                 <td><strong>Resolution</strong> (internal: <code>AtlasWidth</code>)</td>
                 <td><code>1024</code></td>
                 <td>Pixel width of each eye's 360&deg; image; the height is half of it. Stereo stacks both eyes into one file, so 1024 writes a 1024&times;1024 file holding two 1024&times;512 views. Even values from 512 to 4096; above 2048 Setup &amp; Verify warns about memory. The Urban360 Dataset is captured at 1024; the experiments in the paper were run at 1920.</td>
+              </tr>
+              <tr>
+                <td><strong>RGB / Depth / Normal / Semantic</strong> (Capture Color / Depth / Normal / Semantic)</td>
+                <td>RGB and Depth on; Normal and Semantic off</td>
+                <td>Four independent checkboxes choosing which image types to write. At least one must be on. <strong>Semantic Labels...</strong> opens the semantic labeling tool.</td>
+              </tr>
+              <tr>
+                <td><strong>Capture Count</strong></td>
+                <td><code>Single (1)</code></td>
+                <td><code>Single (1)</code> captures one image per point. <code>Group (9)</code> captures a nine-node cluster around it, which takes nine times the data and the time.</td>
+              </tr>
+              <tr>
+                <td><strong>Local Step</strong> (Grid Distance)</td>
+                <td><code>10&nbsp;cm</code></td>
+                <td>Spacing of the <code>Group (9)</code> cluster (0&ndash;1000 cm). Unused with <code>Single (1)</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Height</strong> (Capture Height)</td>
+                <td><code>160&nbsp;cm</code></td>
+                <td>Camera height above the actual ground under the point (0&ndash;500 cm), measured again for every point.</td>
+              </tr>
+              <tr>
+                <td><strong>Camera tilt: Pitch / Roll / Random per node</strong> (Camera Pitch / Camera Roll / Random per Node)</td>
+                <td><code>0&deg;</code> / <code>0&deg;</code> / <code>Off</code></td>
+                <td>Pitch and Roll tilt the camera rig (&minus;45&deg; to 45&deg;). With <strong>Random per node</strong> ticked, a deterministic random pitch and roll within plus or minus those bounds is drawn for each node.</td>
               </tr>
             </tbody>
           </table>
@@ -235,7 +309,7 @@
             <li><strong>Camera Pose:</strong> <code>&lt;SceneID&gt;_manifest.csv</code>, one row per completed position, columns: <code>Filename, PosX, PosY, PosZ, Qw, Qx, Qy, Qz, ExposureEV, DepthConvention, TranslucentElements, TranslucentPct, StitchParams, RenderParams</code>. Position in meters, unit quaternion in WXYZ order with <code>Qw &ge; 0</code>, CV frame. Pose is not stored in the EXR and not in a <code>metadata.json</code>. <code>ExposureEV</code> is what the exposure meter asked for, not what was applied.</li>
           </ul>
           <p>A position that stalled or whose files could not all be written gets no row, and a row from an earlier run of the same position is dropped with it. Files in a scene folder without a manifest row are therefore incomplete. Images and manifests are written to a <code>.part</code> file first and renamed when complete, so a file under its final name is never cut short.</p>
-          <pre><code>&lt;Current Path&gt;/&lt;Env Name&gt;/
+          <pre><code>&lt;Folder&gt;/&lt;Env Name&gt;/
     _run_&lt;date&gt;-&lt;time&gt;.txt
     &lt;SceneID&gt;/
         &lt;SceneID&gt;_pos5_color.exr   &lt;SceneID&gt;_pos5_depth.exr   &lt;SceneID&gt;_pos5_normal.exr

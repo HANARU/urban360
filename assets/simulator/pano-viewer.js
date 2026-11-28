@@ -43,9 +43,12 @@
   class PanoViewer {
     constructor(canvas) {
       this.canvas = canvas;
-      const gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+      // WebGL 2 allows REPEAT on the non-power-of-two panoramas (1920 x 960); WebGL 1 falls back to clamping
+      const opts = { antialias: false, preserveDrawingBuffer: true };
+      const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts);
       if (!gl) throw new Error('WebGL is not available in this browser.');
       this.gl = gl;
+      this.wrapS = (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) ? gl.REPEAT : gl.CLAMP_TO_EDGE;
       this.yaw = 0; this.pitch = -0.05; this.fov = 80 * Math.PI / 180;
       this.mode = 'sphere';
       this.textures = new Map();
@@ -91,7 +94,7 @@
       const f = nearest ? gl.NEAREST : gl.LINEAR;
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, this.wrapS);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       this.textures.set(key, t);
     }

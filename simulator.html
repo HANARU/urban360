@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Urban360 Capture Simulator</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="Try the Urban360 capture workflow in the browser: set the weather, check the level, press Play and inspect the four outputs of a real capture point.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hanaru.github.io/urban360/simulator.html">
   <meta property="og:title" content="Urban360 Capture Simulator">
   <meta property="og:description" content="Walk through one Urban360 capture in the browser and inspect its Color, Depth, Normal and Semantic outputs.">
   <meta property="og:image" content="https://hanaru.github.io/urban360/assets/Thumbnail.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,700" rel="stylesheet">
-  <link rel="stylesheet" href="assets/simulator/simulator.css?v=20261026b">
+  <link rel="stylesheet" href="assets/simulator/simulator.css?v=20261128">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
       <a href="index.html">&larr; Project page</a>
       <a href="documentation.html">Documentation</a>
     </nav>
-    <p class="eyebrow">Urban360 Sim2Real Data Generation Plugin &middot; v2.0.0</p>
+    <p class="eyebrow">Urban360 Sim2Real Data Generation Plugin &middot; v2.1.0</p>
     <h1>Capture Simulator</h1>
     <p class="lede">
       Walk through one capture the way it is done in the Unreal Editor: choose the weather, check the level,
@@ -38,17 +38,18 @@
 
     <ol class="stepper" id="stepper">
       <li data-step="open"><button type="button"><span class="num">1</span><span class="lbl">Open</span><span class="sub">Urban360 button</span></button></li>
-      <li data-step="env"><button type="button"><span class="num">2</span><span class="lbl">Env</span><span class="sub">output, weather</span></button></li>
-      <li data-step="points"><button type="button"><span class="num">3</span><span class="lbl">Points</span><span class="sub">capture points</span></button></li>
-      <li data-step="capture"><button type="button"><span class="num">4</span><span class="lbl">Capture</span><span class="sub">channels, count</span></button></li>
-      <li data-step="verify"><button type="button"><span class="num">5</span><span class="lbl">Verify</span><span class="sub">Apply, Setup &amp; Verify</span></button></li>
-      <li data-step="play"><button type="button"><span class="num">6</span><span class="lbl">Play</span><span class="sub">capture and save</span></button></li>
+      <li data-step="preset"><button type="button"><span class="num">2</span><span class="lbl">Preset</span><span class="sub">start from Outdoor (v2)</span></button></li>
+      <li data-step="env"><button type="button"><span class="num">3</span><span class="lbl">Environment</span><span class="sub">light, weather</span></button></li>
+      <li data-step="points"><button type="button"><span class="num">4</span><span class="lbl">Points</span><span class="sub">capture points</span></button></li>
+      <li data-step="capture"><button type="button"><span class="num">5</span><span class="lbl">Capture</span><span class="sub">output, format</span></button></li>
+      <li data-step="verify"><button type="button"><span class="num">6</span><span class="lbl">Verify</span><span class="sub">Apply, Setup &amp; Verify</span></button></li>
+      <li data-step="play"><button type="button"><span class="num">7</span><span class="lbl">Play</span><span class="sub">capture and save</span></button></li>
     </ol>
     <p class="step-hint" id="stepHint" aria-live="polite"></p>
 
     <div class="app" id="app">
       <div class="app-toolbar">
-        <button type="button" class="tb-btn tb-u360 is-on" title="Urban360: opens the Capture Tool" aria-label="Urban360">
+        <button type="button" class="tb-btn tb-u360 is-on" title="Open the Urban360 Capture Tool" aria-label="Urban360">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19c-2 0-3-1.2-3-2.6 0-3 7-2.4 7-6 0-1.4-1.3-2.4-3-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="7" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         </button>
         <span class="tb-sep"></span>
@@ -105,88 +106,197 @@
           </div>
         </div>
 
-        <aside class="tool" aria-label="Capture Tool">
-          <div class="tool-title">Dataset Generator</div>
+        <aside class="tool" aria-label="Urban360 Capture Tool">
+          <div class="tool-tab-bar">
+            <span class="editor-tab">Urban360</span>
+          </div>
+
+          <div class="tool-header">
+            <div class="row light"><label for="preset">Preset</label>
+              <select id="preset">
+                <option value="Outdoor (v2)">Outdoor (v2)</option>
+                <option value="Outdoor Auto-Exposure" disabled>Outdoor Auto-Exposure (not in this simulator)</option>
+                <option value="Indoor" disabled>Indoor (not in this simulator)</option>
+                <option value="Real-Camera Match" disabled>Real-Camera Match (not in this simulator)</option>
+                <option value="Custom" hidden>Custom</option>
+              </select>
+            </div>
+            <p class="preset-desc" id="presetDesc"></p>
+            <div class="lighting-line"><span>Lighting</span><b>Plugin environment (sky, sun, weather)</b></div>
+          </div>
+
           <div class="tool-tabs" role="tablist">
-            <button type="button" class="tool-tab is-on" data-page="env" role="tab">Env</button>
+            <button type="button" class="tool-tab is-on" data-page="env" role="tab">Environment</button>
             <button type="button" class="tool-tab" data-page="points" role="tab">Points</button>
             <button type="button" class="tool-tab" data-page="capture" role="tab">Capture</button>
           </div>
 
           <div class="tool-scroll">
-            <!-- Env -->
+            <!-- Environment -->
             <div class="tool-page" data-page="env">
-              <div class="sec-head"><h3>Output Setup</h3><button type="button" class="help" data-help="env">?</button></div>
-              <div class="row"><label for="envName">Env Name</label><input id="envName" type="text" spellcheck="false" autocomplete="off"></div>
-              <div class="row"><label for="startIndex">Start Index</label><input id="startIndex" type="number" min="1" step="1"></div>
-              <div class="row"><label for="rootPath">Current Path</label><input id="rootPath" type="text" spellcheck="false" autocomplete="off"></div>
-              <div class="row"><label for="resolution">Resolution</label><input id="resolution" type="text" value="1024" readonly title="Fixed in this simulator: the sample point was captured at 1024"></div>
-              <button type="button" class="btn wide" id="btnBrowse">Browse Path</button>
+              <div class="page-intro">
+                <p class="note">What the world looks like while capturing.</p>
+                <button type="button" class="help" data-help="env" title="What this page does, in plain words">?</button>
+              </div>
 
-              <div class="sec-head"><h3>Climate</h3></div>
-              <div class="row light"><label for="tod">Time of Day</label>
+              <div class="sec-head"><h3>Light source</h3></div>
+              <div class="radio-list">
+                <label class="radio-item"><input type="radio" name="lightSource" value="plugin" checked><span>Plugin environment: the plugin hides the level&rsquo;s sky and lights it</span></label>
+                <label class="radio-item is-disabled"><input type="radio" name="lightSource" value="level" disabled><span>Level&rsquo;s own lighting: kept as built, baked lightmaps included (not in this simulator)</span></label>
+              </div>
+              <p class="note">Saved for this map in Project Settings, not in the level.</p>
+
+              <div class="sec-head"><h3>Time of day and weather</h3><span class="scope-tag outdoor" title="Only with the plugin environment (outdoor light source).">OUTDOOR</span></div>
+              <div class="row light"><label for="tod">Time of day</label>
                 <select id="tod"><option value="day">Day</option><option value="night" disabled>Night (not in this simulator)</option></select></div>
               <div class="row light"><label for="weather">Weather</label>
                 <select id="weather"><option value="none">None</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option></select></div>
-              <button type="button" class="btn wide" id="btnRefresh">Refresh</button>
-              <button type="button" class="btn wide" id="btnLevelSky">Level Sky &amp; Lights</button>
-              <div class="env-state"><b id="envStateName">Day / None</b><span id="envStateTag">nominal</span></div>
+              <div class="row light" id="fogVisRow" hidden title="How far you can see in fog: the distance at which a black object keeps 5 % of its contrast. Light 600 m, Medium 300 m (default), Dense 150 m.">
+                <label for="fogVis">Fog visibility</label>
+                <select id="fogVis">
+                  <option value="600" disabled>Light (600 m) (not in this simulator)</option>
+                  <option value="300">Medium (300 m)</option>
+                  <option value="150" disabled>Dense (150 m) (not in this simulator)</option>
+                </select>
+              </div>
+              <p class="note">Picking does not change the level. Apply Settings, at the bottom, does.</p>
+
+              <div class="sec-head"><h3>Readout</h3><span class="scope-tag outdoor" title="Only with the plugin environment (outdoor light source).">OUTDOOR</span></div>
+              <div class="readout-rows">
+                <div class="ro-row"><span>Now</span><b id="envStateName">Day / None</b><em id="envStateTag"></em></div>
+                <div class="ro-row"><span>Health</span><b class="ok-txt">nominal</b></div>
+              </div>
               <button type="button" class="btn wide subtle" id="btnDetails" aria-expanded="false">+ Details</button>
               <div class="details" id="details" hidden></div>
-              <button type="button" class="btn wide big" id="btnCalib" aria-expanded="false">+ Calibration</button>
-              <p class="note" id="calibNote" hidden>Advanced values: fog density per weather, weather fog scale, sky light boost and the lighting standard. They normally stay at their defaults and are not simulated here.</p>
+
+              <div class="sec-head"><h3>Level sky and lights</h3><span class="scope-tag outdoor" title="Only with the plugin environment (outdoor light source).">OUTDOOR</span></div>
+              <p class="note">The level&rsquo;s own sky and light actors that the capture hides.</p>
+              <button type="button" class="btn wide" id="btnLevelSky">Level Sky &amp; Lights...</button>
+
+              <button type="button" class="btn wide big" id="btnCalib" aria-expanded="false">+ Calibration (for a new outdoor level)</button>
+              <p class="note" id="calibNote" hidden>Staged like everything else: Apply Settings commits them. Advanced values (Weather Fog Scale, Sky Light Boost, Fog density, Night Fog Color Scale) stay at their defaults here.</p>
             </div>
 
             <!-- Points -->
             <div class="tool-page" data-page="points" hidden>
-              <div class="sec-head"><h3>Point Generation</h3><button type="button" class="help" data-help="points">?</button></div>
+              <div class="page-intro">
+                <p class="note">Where in the level the 360 images are taken.</p>
+                <button type="button" class="help" data-help="points" title="What this page does, in plain words">?</button>
+              </div>
+
+              <div class="sec-head"><h3>Placement</h3></div>
+              <div class="row light"><label for="placePoints">Place points</label>
+                <select id="placePoints">
+                  <option value="spline">Road spline</option>
+                  <option value="grid" disabled>Floor grid (not in this simulator)</option>
+                </select>
+              </div>
+              <p class="note">Draw a curve along the road; points are spread along it and across its width. Outdoors a new spline is a 10 m road with points 5 m apart.</p>
               <button type="button" class="btn wide" data-editor-only="spline">Place Road Spline</button>
-              <div class="row"><label>Spline Spacing</label><input type="text" value="500" readonly><span class="unit">cm</span></div>
-              <div class="row"><label>Safety Radius</label><input type="text" value="35" readonly></div>
-              <div class="row"><label>Road Width</label><input type="text" value="0" readonly class="dim"></div>
-              <div class="btn-pair"><button type="button" class="btn" data-editor-only="estimate">Check Estimate</button><span class="ready">Ready</span></div>
-              <button type="button" class="btn wide" data-editor-only="clear">Clear All</button>
-              <button type="button" class="btn wide" data-editor-only="generate">Generate Points</button>
-              <div class="btn-pair"><button type="button" class="btn" id="btnTargetAll">Target All</button><button type="button" class="btn" id="btnSkipAll">Skip All</button></div>
-              <button type="button" class="btn wide" data-editor-only="anchors">Export Anchors</button>
+              <div class="row light"><label>Spline Spacing</label><input type="text" value="500" readonly><span class="unit">cm</span></div>
+              <div class="row light"><label>Road Width</label><input type="text" value="0" readonly class="dim" title="Select a road spline in the level to edit its width."><span class="unit">cm</span></div>
+              <div class="row light"><label for="heading">Heading</label>
+                <select id="heading" disabled><option>Random (v2)</option></select></div>
+              <div class="row light"><label for="across">Across the road</label>
+                <select id="across" disabled><option>Random (v2)</option></select></div>
+
+              <div class="sec-head"><h3>Generate</h3></div>
+              <div class="row light"><label>Safety Radius</label><input type="text" value="35" readonly><span class="unit">cm</span></div>
+              <div class="row light"><label>Result</label><span class="ready-txt">Ready</span></div>
+              <div class="btn-tri">
+                <button type="button" class="btn" data-editor-only="estimate">Check Estimate</button>
+                <button type="button" class="btn" data-editor-only="generate">Generate Points</button>
+                <button type="button" class="btn" data-editor-only="clear">Clear All</button>
+              </div>
+
+              <div class="sec-head"><h3>Manage</h3></div>
               <p class="next-play" id="nextPlay"></p>
-              <button type="button" class="btn wide" id="btnPointList">Open Point List</button>
+              <button type="button" class="btn wide" id="btnPointList">Point List...</button>
               <div class="point-list" id="pointList" hidden>
                 <label class="pl-row"><input type="checkbox" id="plTarget"><span class="pl-id">000742</span><span class="pl-note">Capture Target</span></label>
               </div>
+              <div class="btn-pair">
+                <button type="button" class="btn" id="btnTargetAll">Target All</button>
+                <button type="button" class="btn" id="btnSkipAll">Skip All</button>
+              </div>
+              <button type="button" class="btn wide" data-editor-only="renumber">Renumber IDs</button>
+              <div class="btn-pair">
+                <button type="button" class="btn" data-editor-only="export">Export Points...</button>
+                <button type="button" class="btn" data-editor-only="import">Import Points...</button>
+              </div>
+
+              <div class="sec-head"><h3>Selected point</h3></div>
+              <div class="row light"><label>Name</label><input type="text" value="000742" readonly></div>
+              <div class="row light"><label>SceneID</label><input type="text" value="000742" readonly></div>
+              <label class="inline-check-row"><input type="checkbox" id="ctTarget"><span>Capture Target</span></label>
+
               <figure class="tool-fig">
-                <img src="assets/simulator/editor/points_viewport.jpg" alt="Capture points laid along a street of the DTW level in the editor viewport" loading="lazy">
-                <figcaption>In the editor, points are laid along the road (803 in this level). The simulator captures one of them, 000742.</figcaption>
+                <img src="assets/simulator/editor/points_viewport.jpg" alt="Road spline and generated capture points selected in the editor viewport" loading="lazy">
+                <figcaption>In the editor, Generate Points lays points along a road spline (here in a test level). The simulator captures one point of the DTW level, 000742.</figcaption>
               </figure>
             </div>
 
             <!-- Capture -->
             <div class="tool-page" data-page="capture" hidden>
-              <div class="sec-head"><h3>Capture Config</h3><button type="button" class="help" data-help="capture">?</button></div>
-              <div class="row"><label for="stereo">Capture Stereo</label>
-                <select id="stereo"><option>Stereo</option><option>Mono</option></select></div>
-              <div class="row"><label for="ctTarget">Capture Target</label><span class="inline-check"><input type="checkbox" id="ctTarget"><span>000742</span></span></div>
-              <p class="mode-head">Capture Mode</p>
-              <div class="modes" role="group" aria-label="Capture Mode">
-                <label><span>RGB</span><input type="checkbox" data-mode="color"></label>
-                <label><span>Depth</span><input type="checkbox" data-mode="depth"></label>
-                <label><span>Normal</span><input type="checkbox" data-mode="normal"></label>
-                <label><span>Semantic</span><input type="checkbox" data-mode="semantic"></label>
-                <label><span>All</span><input type="checkbox" id="modeAll"></label>
+              <div class="page-intro">
+                <p class="note">What is written at each point, and where.</p>
+                <button type="button" class="help" data-help="capture" title="What this page does, in plain words">?</button>
               </div>
-              <div class="row"><label for="count">Capture Count</label>
+
+              <div class="sec-head"><h3>Output</h3></div>
+              <div class="row light"><label for="envName">Env Name</label><input id="envName" type="text" spellcheck="false" autocomplete="off"></div>
+              <div class="row light"><label for="rootPath">Folder</label>
+                <div class="field-with-btn">
+                  <input id="rootPath" type="text" spellcheck="false" autocomplete="off">
+                  <button type="button" class="btn" id="btnBrowse">Browse...</button>
+                </div>
+              </div>
+              <div class="row light"><label for="startIndex">Start Index</label><input id="startIndex" type="number" min="1" step="1"></div>
+
+              <div class="sec-head"><h3>Format</h3></div>
+              <div class="row light"><label for="exposure">Colour exposure</label>
+                <select id="exposure">
+                  <option value="fixed">Fixed (v1, v2)</option>
+                  <option value="auto" disabled>Auto (follows the scene) (not in this simulator)</option>
+                </select>
+              </div>
+              <div class="row light"><label for="stereo">Capture</label>
+                <select id="stereo"><option>Stereo</option><option>Mono</option></select></div>
+              <div class="row light"><label for="resolution">Resolution</label>
+                <div class="res-field">
+                  <input id="resolution" type="text" value="1920" readonly title="Fixed in this simulator: the sample point was captured at 1920">
+                  <span class="unit">px wide</span>
+                  <span class="tip-q" id="resTip" title="File: 1920 x 1920 (left eye on top, right eye below, 1920 x 960 each)">?</span>
+                </div>
+              </div>
+              <div class="modes" role="group" aria-label="Output channels">
+                <label><input type="checkbox" data-mode="color"><span>RGB</span></label>
+                <label><input type="checkbox" data-mode="depth"><span>Depth</span></label>
+                <label><input type="checkbox" data-mode="normal"><span>Normal</span></label>
+                <label><input type="checkbox" data-mode="semantic"><span>Semantic</span></label>
+              </div>
+              <button type="button" class="btn wide" id="btnSemantic">Semantic Labels...</button>
+              <div class="row light"><label for="count">Capture Count</label>
                 <select id="count"><option value="single">Single (1)</option><option value="group">Group (9)</option></select></div>
-              <div class="row"><label>Camera Height</label><input type="text" value="160" readonly><span class="unit">cm</span></div>
-              <div class="row"><label>Local Step</label><input type="text" value="10" readonly id="localStep" class="dim"><span class="unit">cm</span></div>
-              <button type="button" class="btn wide" id="btnSemantic">Semantic Option</button>
-              <button type="button" class="btn wide" id="btnExr">Open EXR Viewer</button>
+              <div class="row light"><label>Local Step</label><input type="text" value="10" readonly id="localStep" class="dim"><span class="unit">cm</span></div>
+
+              <div class="sec-head"><h3>Camera height</h3></div>
+              <div class="row light"><label>Height</label><input type="text" value="160" readonly><span class="unit">cm</span></div>
+              <p class="note">Above the ground. 160 is eye level.</p>
+
+              <div class="sec-head"><h3>Camera tilt</h3></div>
+              <div class="row light"><label>Pitch</label><input type="text" value="0" readonly><span class="unit">deg</span></div>
+              <div class="row light"><label>Roll</label><input type="text" value="0" readonly><span class="unit">deg</span></div>
+              <label class="inline-check-row is-disabled"><input type="checkbox" disabled><span>Random per node (within plus or minus these angles)</span></label>
+              <p class="note">0 and 0 keep the camera level, as in v1 and v2 (default).</p>
             </div>
           </div>
 
           <div class="tool-foot">
             <p class="status" id="statusLine"></p>
-            <button type="button" class="btn wide apply" id="btnApply">Apply Settings</button>
+            <button type="button" class="btn wide" id="btnExr">EXR Viewer</button>
             <button type="button" class="btn wide verify" id="btnVerify">Setup &amp; Verify</button>
+            <button type="button" class="btn wide apply" id="btnApply">Apply Settings</button>
           </div>
         </aside>
       </div>
@@ -218,15 +328,15 @@
 
   <section class="wrap block">
     <h2>In the Unreal Editor</h2>
-    <p>The simulator mirrors the real tool. These are screenshots of it in the DTW level.</p>
+    <p>The simulator mirrors the real tool. These are screenshots of the Urban360 tab in the editor.</p>
     <figure class="shot">
-      <img src="assets/simulator/editor/editor_overview.jpg" alt="The DTW level in the Unreal Editor with the Urban360 toolbar button and the Capture Tool panel marked" loading="lazy">
-      <figcaption>The Urban360 toolbar button (1) opens the Capture Tool (2) as a panel next to the viewport.</figcaption>
+      <img src="assets/simulator/editor/editor_overview.jpg" alt="The Urban360 tab open next to the Details panel in the DTW level" loading="lazy">
+      <figcaption>The Urban360 tab opens next to the Details panel. Here it is set up for a capture in the DTW level.</figcaption>
     </figure>
     <div class="shot-row">
-      <figure class="shot"><img src="assets/simulator/editor/page_env.png" alt="Env page of the Capture Tool" loading="lazy"><figcaption>Env: output and climate</figcaption></figure>
-      <figure class="shot"><img src="assets/simulator/editor/page_points.png" alt="Points page of the Capture Tool" loading="lazy"><figcaption>Points: generation and management</figcaption></figure>
-      <figure class="shot"><img src="assets/simulator/editor/page_capture.png" alt="Capture page of the Capture Tool" loading="lazy"><figcaption>Capture: what each point records</figcaption></figure>
+      <figure class="shot"><img src="assets/simulator/editor/page_environment.png" alt="Environment page of the Urban360 Capture Tool" loading="lazy"><figcaption>Environment: light source, time of day and weather</figcaption></figure>
+      <figure class="shot"><img src="assets/simulator/editor/page_points.png" alt="Points page of the Urban360 Capture Tool" loading="lazy"><figcaption>Points: placing and managing capture points</figcaption></figure>
+      <figure class="shot"><img src="assets/simulator/editor/page_capture.png" alt="Capture page of the Urban360 Capture Tool" loading="lazy"><figcaption>Capture: output, format and camera</figcaption></figure>
     </div>
   </section>
 
@@ -234,19 +344,20 @@
     <h2>About this simulator</h2>
     <ul>
       <li>The simulator plays back captures that were made with the plugin. It does not run Unreal Engine, and nothing is rendered in the browser.</li>
-      <li>All images come from one point, 000742, of the DTW level, captured in stereo at 1024 &times; 512 per eye. The viewer shows the left eye.</li>
+      <li>All images come from one point, 000742, of the DTW level, captured in stereo at 1920 &times; 960 per eye. The viewer shows the left eye.</li>
       <li>Only daytime captures are included. The plugin also captures at night with the same four weathers.</li>
-      <li>Depth, Normal and Semantic do not depend on the weather: across the four captures of this point the semantic image is identical and fewer than 0.01&nbsp;% of the depth pixels differ by more than 1&nbsp;% (leaves moving between runs). The simulator therefore shows one set for all four.</li>
+      <li>Depth, Normal and Semantic do not depend on the weather: across the four captures of this point the semantic image is identical and fewer than 0.001&nbsp;% of the depth pixels differ by more than 1&nbsp;%. The simulator therefore shows one set for all four.</li>
+      <li>The fog sample uses the plugin&rsquo;s height fog at a visibility of 300 m.</li>
       <li>The real Color, Depth and Normal files are 16-bit floating-point EXR. Here Color is converted to sRGB, and Depth and Normal are colored for display; the read-outs under the cursor give the stored values (depth to the centimeter).</li>
-      <li>Fields that only make sense in the editor, such as Resolution or Spline Spacing, are shown but fixed.</li>
+      <li>Fields that only make sense in the editor, such as Resolution, Spline Spacing or Camera height, are shown but fixed. Choices the sample does not cover (Night, other presets, the level&rsquo;s own lighting, other fog visibilities) are listed but disabled.</li>
     </ul>
   </section>
 </main>
 
-<footer class="page-foot"><div class="wrap">Urban360 Capture Simulator &middot; data: DTW point 000742, plugin 2.0.0</div></footer>
+<footer class="page-foot"><div class="wrap">Urban360 Capture Simulator &middot; data: DTW point 000742, plugin 2.1.0</div></footer>
 
-<script src="assets/simulator/pano-data.js?v=20261026b"></script>
-<script src="assets/simulator/pano-viewer.js?v=20261026b"></script>
-<script src="assets/simulator/simulator.js?v=20261026b"></script>
+<script src="assets/simulator/pano-data.js?v=20261128"></script>
+<script src="assets/simulator/pano-viewer.js?v=20261128"></script>
+<script src="assets/simulator/simulator.js?v=20261128"></script>
 </body>
 </html>
