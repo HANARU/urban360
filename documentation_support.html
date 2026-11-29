@@ -98,7 +98,7 @@
           </div>
           <div class="faq">
             <p class="faq-q">Setup &amp; Verify reports objects without a label (M003).</p>
-            <p>With Semantic on, every object the camera can see needs a category. An unlabelled object would be written as 0, which looks like a valid label to anything that reads the files later. Click a row in the Setup &amp; Verify window to select those objects, then assign a category on the Semantic page. In a World Partition level, load every region first.</p>
+            <p>With Semantic on, every object the camera can see needs a category. An unlabeled object would be written as 0, which looks like a valid label to anything that reads the files later. Click a row in the Setup &amp; Verify window to select those objects, then assign a category on the Semantic page. In a World Partition level, load every region first.</p>
           </div>
           <div class="faq">
             <p class="faq-q">The editor slows to a crawl or closes at a high Resolution (S011).</p>
@@ -106,7 +106,7 @@
           </div>
           <div class="faq">
             <p class="faq-q">Reflections on water or glass differ from slice to slice.</p>
-            <p>Check the manifest's <code>ssr</code> key in <code>RenderParams</code>, not <code>refl</code>. When the project's reflection method is Lumen, the plugin turns screen-space reflection off for the capture (<code>ssr=0</code>): water and glass then reflect only reflection captures and the sky light, and no slice-to-slice difference arises. When the project uses screen-space reflection, the plugin leaves it on and warns (D003, <code>ssr=1</code>). Each slice then reflects only what is inside its own view, so reflections can differ between neighbouring slices. Lumen itself does not run in scene captures, so <code>refl=lumen_hardware</code> does not mean the reflections were traced.</p>
+            <p>Check the manifest's <code>ssr</code> key in <code>RenderParams</code>, not <code>refl</code>. When the project's reflection method is Lumen, the plugin turns screen-space reflection off for the capture (<code>ssr=0</code>): water and glass then reflect only reflection captures and the sky light, and no slice-to-slice difference arises. When the project uses screen-space reflection, the plugin leaves it on and warns (D003, <code>ssr=1</code>). Each slice then reflects only what is inside its own view, so reflections can differ between neighboring slices. Lumen itself does not run in scene captures, so <code>refl=lumen_hardware</code> does not mean the reflections were traced.</p>
           </div>
           <div class="faq">
             <p class="faq-q">Can the capture project be packaged as a game?</p>
@@ -116,11 +116,11 @@
           <h3>Reading the data</h3>
           <div class="faq">
             <p class="faq-q">The images look almost black.</p>
-            <p>Color is stored in linear light, not sRGB. Apply an sRGB transfer function before display or training. Do not apply an inverse sRGB; that crushes the data.</p>
+            <p>With Colour exposure <code>Fixed (v1, v2)</code>, Color is stored close to linear light, not sRGB. Apply an sRGB transfer function before display or training. Do not apply an inverse sRGB; that crushes the data. The deepest shade sits at a floor of about 0.001, and its detail is not in the file; see <a href="documentation_reference.html#output-format">Output Format</a>.</p>
           </div>
           <div class="faq">
             <p class="faq-q"><code>ExposureEV</code> differs between captures, but the images do not. Night images are very dark.</p>
-            <p>Every Color image is rendered at a fixed exposure of 1.0. <code>ExposureEV</code> only records what the exposure meter asked for, so two captures of the same pose can differ in <code>ExposureEV</code> while their images are the same. Night images come out dark for the same reason. That is expected; brighten them afterwards to look at them.</p>
+            <p>With Colour exposure <code>Fixed (v1, v2)</code>, every Color image is rendered at a fixed exposure of 1.0 (<code>exposure=fixed1</code>). <code>ExposureEV</code> then only records what the exposure meter asked for, so two captures of the same pose can differ in <code>ExposureEV</code> while their images are the same. Night images come out dark for the same reason. That is expected; brighten them afterwards to look at them. With <code>Auto (follows the scene)</code> (<code>exposure=applied</code>), the metered exposure is applied, so the images follow <code>ExposureEV</code>.</p>
           </div>
           <div class="faq">
             <p class="faq-q">Depth has huge values around 65504.</p>
@@ -132,7 +132,7 @@
           </div>
           <div class="faq">
             <p class="faq-q">Depth resampled to another resolution shows surfaces that are not there.</p>
-            <p>Never bilinearly resample depth; use nearest-neighbour, so a discontinuity does not average into a surface that is not there.</p>
+            <p>Never bilinearly resample depth; use nearest-neighbor, so a discontinuity does not average into a surface that is not there.</p>
           </div>
           <div class="faq">
             <p class="faq-q">Two different alpha channels.</p>

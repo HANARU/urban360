@@ -59,7 +59,7 @@
         <!-- 4. Configuration -->
         <div class="section-block" id="configuration">
           <h2>Configuration Parameters</h2>
-          <p>Capture settings are made on the three pages (<strong>Environment</strong>, <strong>Points</strong> and <strong>Capture</strong>) of the <strong>Urban360</strong> tab and take effect when you press Apply Settings. The same values are stored in <strong>Project Settings &gt; Plugins &gt; Urban360</strong>, where a few have a different name, given in parentheses below. The Lighting Standard and the weather adjustments are on the neighbouring page, <strong>Urban360 Calibration</strong>; the weather adjustments also appear under <strong>Calibration (for a new outdoor level)</strong> on the Environment page.</p>
+          <p>Capture settings are made on the three pages (<strong>Environment</strong>, <strong>Points</strong> and <strong>Capture</strong>) of the <strong>Urban360</strong> tab and take effect when you press Apply Settings. The same values are stored in <strong>Project Settings &gt; Plugins &gt; Urban360</strong>, where a few have a different name, given in parentheses below. The Lighting Standard and the weather adjustments are on the neighboring page, <strong>Urban360 Calibration</strong>; the weather adjustments also appear under <strong>Calibration (for a new outdoor level)</strong> on the Environment page.</p>
 
           <h3>Top of the tab (all pages)</h3>
           <table>
@@ -187,7 +187,7 @@
               <tr>
                 <td><strong>Colour exposure</strong> (Apply Exposure)</td>
                 <td><code>Fixed (v1, v2)</code></td>
-                <td><code>Fixed (v1, v2)</code> renders at fixed exposure 1.0; <code>Auto (follows the scene)</code> meters each panorama to mid-grey.</td>
+                <td><code>Fixed (v1, v2)</code> renders at fixed exposure 1.0; <code>Auto (follows the scene)</code> meters each panorama to mid-gray.</td>
               </tr>
               <tr>
                 <td><strong>Capture</strong> (Capture Type)</td>
@@ -282,7 +282,7 @@
 
           <div class="admonition warning">
             <p class="admonition-title">Exposure settings do not change the image</p>
-            <p>Adaptive Exposure, Exposure Target Gray and Exposure Min/Max EV are advanced settings marked <em>record only</em>. They change only the <code>ExposureEV</code> value the manifest records. Every Color image is tonemapped at a fixed exposure of 1.0, so pixel values can be compared across points, scenes and conditions without normalization. Night images therefore come out dark; brighten them afterwards to look at them.</p>
+            <p>Adaptive Exposure, Exposure Target Gray and Exposure Min/Max EV are advanced settings marked <em>record only</em>. They change only the <code>ExposureEV</code> value the manifest records. With Colour exposure set to <code>Fixed (v1, v2)</code>, every Color image is tonemapped at a fixed exposure of 1.0, so pixel values can be compared across points, scenes and conditions without normalization. Night images therefore come out dark; brighten them afterwards to look at them. <code>Auto (follows the scene)</code> applies the metered exposure instead and stores a different encoding (see <a href="#output-format">Output Format</a>).</p>
           </div>
           <div class="admonition note">
             <p class="admonition-title">Stereo baseline</p>
@@ -298,22 +298,23 @@
         <div class="section-block" id="output-format">
           <h2>Output Format</h2>
           <p>For every capture position the plugin writes the files below into the scene folder and one row into the scene's manifest. The EXR files are W &times; W, HALF float, ZIP-compressed, RGBA, one file per image type rather than one multi-channel file. Stereo stacks the two eyes in every image file (left on top, right on bottom), so each eye is a W &times; W/2 equirectangular image.</p>
+          <p>File names end in <code>_pos5</code> for Single (1), the anchor's center; Group (9) writes <code>_pos1</code> to <code>_pos9</code>, with one manifest row each.</p>
           <ul>
-            <li><strong>Color</strong> (<code>&lt;SceneID&gt;_pos5_color.exr</code>): ACES-tonemapped LDR in linear light (no sRGB gamma), range [0, 1], alpha = 1. The exposure is fixed at 1.0 whatever <code>ExposureEV</code> says, so pixel values compare directly across points, scenes and conditions. Rendered without Lumen, so there is no bounced light. Apply an sRGB transfer before display or before feeding sRGB-trained backbones.</li>
+            <li><strong>Color</strong> (<code>&lt;SceneID&gt;_pos5_color.exr</code>): ACES-tonemapped LDR, range [0, 1], alpha = 1. With Colour exposure <code>Fixed (v1, v2)</code> (<code>exposure=fixed1</code>), the exposure is fixed at 1.0 whatever <code>ExposureEV</code> says, so pixel values compare directly across points, scenes and conditions. The file then holds sRGB_encode(<em>f</em><sup>2.2</sup>) of the film-curve output <em>f</em>: close to linear light (no sRGB gamma) in the mid-tones and highlights, darker than <em>f</em> in the shadows, and a floor of about 0.001 for scene values under about 0.02. Rendered without Lumen, so there is no bounced light. Apply an sRGB transfer before display or before feeding sRGB-trained backbones. With <code>Auto (follows the scene)</code> (<code>exposure=applied</code>, <code>tone=curve</code>), the metered exposure is applied and the file stores <em>f</em> itself, a different encoding; do not mix the two in one training set without converting one of them.</li>
             <li><strong>Depth</strong> (<code>&lt;SceneID&gt;_pos5_depth.exr</code>): R = G = B = radial distance (meters) to the first surface the ray meets. Sky = 65504.0, invalid = 0.0 (use <code>valid = depth &lt; 65504.0</code>). Alpha = translucency mask (1 = opaque, 0 = a translucent surface came first). A translucent material that writes its own depth (<em>Output Depth and Velocity</em>) stays at A = 1; its distance is still correct.</li>
             <li><strong>Normal</strong> (<code>&lt;SceneID&gt;_pos5_normal.exr</code>): RGB = unit surface normal in CV coordinates, derived from the depth. Alpha = validity mask (1 = valid, 0 = invalid). Invalid pixels are the sky and pixels whose orientation could not be measured, written as RGB (0, 0, 0), so <code>normal.A == 0</code> is a larger set than <code>depth &gt;= 65504</code>. Normals near the zenith and the nadir are measured like everywhere else.</li>
             <li><strong>Semantic</strong> (<code>&lt;SceneID&gt;_pos5_semantic.png</code>, optional): 8-bit RGB, one color per category, with the eyes stacked like the EXR files.</li>
             <li><strong>Depth behind translucency</strong> (<code>&lt;SceneID&gt;_pos5_depth_behind.exr</code>, optional): written only when the console variable <code>DG.Depth.WriteBehindLayer</code> is 1. It records the opaque surface behind glass and water, for work on multi-layer depth.</li>
             <li><strong>Pixel to direction:</strong> pixel-corner convention. In an eye image of width W and height H = W/2, pixel (x, y) looks along longitude &theta; = x / W &middot; 360&deg; and polar angle &phi; = y / H &middot; 180&deg;. Row 0 is exactly the zenith and the last row is half a pixel above the nadir; column 0 faces the rig's forward direction, and the view turns right as the column grows. Reading with the common (x + 0.5) / W convention shifts every direction by half a pixel (0.18&deg; at W = 1024).</li>
             <li><strong>Coordinate frame:</strong> CV standard (X-right, Y-down, Z-forward), meters.</li>
-            <li><strong>Camera Pose:</strong> <code>&lt;SceneID&gt;_manifest.csv</code>, one row per completed position, columns: <code>Filename, PosX, PosY, PosZ, Qw, Qx, Qy, Qz, ExposureEV, DepthConvention, TranslucentElements, TranslucentPct, StitchParams, RenderParams</code>. Position in meters, unit quaternion in WXYZ order with <code>Qw &ge; 0</code>, CV frame. Pose is not stored in the EXR and not in a <code>metadata.json</code>. <code>ExposureEV</code> is what the exposure meter asked for, not what was applied.</li>
+            <li><strong>Camera Pose:</strong> <code>&lt;SceneID&gt;_manifest.csv</code>, one row per completed position, columns: <code>Filename, PosX, PosY, PosZ, Qw, Qx, Qy, Qz, ExposureEV, DepthConvention, TranslucentElements, TranslucentPct, StitchParams, RenderParams</code>. Position in meters, unit quaternion in WXYZ order with <code>Qw &ge; 0</code>, CV frame. Pose is not stored in the EXR and not in a <code>metadata.json</code>. With <code>exposure=fixed1</code>, <code>ExposureEV</code> is what the exposure meter asked for, not what was applied; with <code>exposure=applied</code> it is the exposure the image was rendered at.</li>
           </ul>
           <p>A position that stalled or whose files could not all be written gets no row, and a row from an earlier run of the same position is dropped with it. Files in a scene folder without a manifest row are therefore incomplete. Images and manifests are written to a <code>.part</code> file first and renamed when complete, so a file under its final name is never cut short.</p>
           <pre><code>&lt;Folder&gt;/&lt;Env Name&gt;/
     _run_&lt;date&gt;-&lt;time&gt;.txt
     &lt;SceneID&gt;/
         &lt;SceneID&gt;_pos5_color.exr   &lt;SceneID&gt;_pos5_depth.exr   &lt;SceneID&gt;_pos5_normal.exr
-        &lt;SceneID&gt;_pos5_semantic.png
+        &lt;SceneID&gt;_pos5_semantic.png   &lt;SceneID&gt;_pos5_depth_behind.exr   (optional)
         &lt;SceneID&gt;_manifest.csv</code></pre>
 
           <h3>Provenance keys in the manifest</h3>
@@ -330,12 +331,16 @@
               <tr><td><code>eyesep</code></td><td>StitchParams. Distance between the eyes in cm; 0 for Mono, which renders from the rig center.</td></tr>
               <tr><td><code>refl</code></td><td>RenderParams. The project's reflection method. This is a project setting only; it does not mean Lumen reflections ran.</td></tr>
               <tr><td><code>lumenfront</code></td><td>RenderParams. Whether the plugin switched on Lumen front-layer reflections for the capture, which it does when the project's reflection method is Lumen. It has no effect, because Lumen does not run in scene captures.</td></tr>
-              <tr><td><code>ssr</code></td><td>RenderParams. Whether screen-space reflection was on. With 1, reflections on water and glass can differ from slice to slice; this key, not <code>refl</code>, says whether reflective pixels carry that artefact.</td></tr>
+              <tr><td><code>ssr</code></td><td>RenderParams. Whether screen-space reflection was on. With 1, reflections on water and glass can differ from slice to slice; this key, not <code>refl</code>, says whether reflective pixels carry that artifact.</td></tr>
               <tr><td><code>colorgi</code>, <code>colorrefl</code></td><td>RenderParams. Global illumination and reflection method the Color slices actually used; <code>none</code> by default.</td></tr>
               <tr><td><code>colorvs</code>, <code>colorwarm</code></td><td>RenderParams. An experimental option, off by default (<code>colorvs=0</code>), and the number of frames each Color slice was rendered before it was read.</td></tr>
               <tr><td><code>dfao</code></td><td>RenderParams. Distance-field sky occlusion in the Color pass. <code>0</code> in current captures; with it on, shade came out black.</td></tr>
-              <tr><td><code>exposure</code></td><td>RenderParams. <code>fixed1</code>: the Color image was rendered at exposure 1.0.</td></tr>
+              <tr><td><code>exposure</code></td><td>RenderParams. <code>fixed1</code>: the Color image was rendered at exposure 1.0 (Colour exposure <code>Fixed (v1, v2)</code>). <code>applied</code>: the metered exposure was applied (<code>Auto (follows the scene)</code>). Such rows also carry <code>tone=curve</code>, meaning the file stores the film-curve output itself, and the meter's own keys (<code>meter</code>, <code>target</code>, <code>meteredL</code>, <code>gainEV</code>, <code>hiprot</code>, <code>clamped</code>, <code>sat</code>, <code>meterframes</code>).</td></tr>
               <tr><td><code>levelpp</code></td><td>RenderParams. Whether the level's PostProcessVolume graded the Color image (Use Level Post Process).</td></tr>
+              <tr><td><code>light</code></td><td>RenderParams. Whose lighting the capture used: <code>plugin</code> (the Lighting Standard and the weather), <code>level</code> (the level's own lighting) or <code>world</code> (the level's lighting because the plugin's environment was off).</td></tr>
+              <tr><td><code>texstream</code></td><td>RenderParams. Whether texture streaming was on during the capture (1 on, 0 off). With 0 every texture is loaded at full resolution.</td></tr>
+              <tr><td><code>fog</code>, <code>fogstart</code>, <code>fogvol</code>, <code>fogvis</code></td><td>RenderParams. The height fog the Color pass rendered: density, start distance in meters, whether volumetric fog was on, and the visibility in meters that this density gives as height fog alone. <code>fog=none</code> when no visible height fog was in the world.</td></tr>
+              <tr><td><code>engine</code>, <code>enginecl</code></td><td>RenderParams. Version and changelist of the engine that rendered the node. The same settings can render differently in another engine version.</td></tr>
               <tr><td><code>sun</code>, <code>skyl</code></td><td>RenderParams. The sun actually rendered, as illuminance in lux at elevation and azimuth (after the weather scaling), and the sky light intensity.</td></tr>
               <tr><td><code>substrate</code></td><td>RenderParams. Whether the project uses Substrate materials.</td></tr>
               <tr><td><code>planaroff</code>, <code>bloom</code>, <code>localexp</code>, <code>lightshafts</code>, <code>fringe</code>, <code>dof</code></td><td>RenderParams. Number of planar reflection actors hidden during the capture, and whether bloom, local exposure, light shafts, chromatic aberration and depth of field were on. The screen-wide effects are turned off because each slice is its own screen.</td></tr>
@@ -353,6 +358,8 @@
               <tr><td>No <code>dfao</code>, or <code>dfao=1</code>, in RenderParams</td><td>Surfaces the sun does not reach receive no sky light, so shade can be near black, and rain, snow and fog keep sharp sun shadows with black interiors.</td></tr>
               <tr><td>Captured before 10 October 2026</td><td>Normals that could not be measured are marked valid (a vertical normal with A = 1), and the quaternion sign varies (flip all four components where <code>Qw &lt; 0</code>).</td></tr>
               <tr><td>No <code>eyesep</code> in StitchParams</td><td>Mono was rendered 3.2 cm to the left of the recorded position, and normals within 8.6&deg; of the zenith and nadir were blended toward vertical.</td></tr>
+              <tr><td>No <code>texstream</code> and no <code>engine</code> in RenderParams</td><td>Captured before 11 November 2026, with texture streaming off and an engine older than 5.8. Rows without <code>light</code> are from before 4 November 2026, and rows without <code>fog</code> from before 15 November 2026; their lighting is told apart by <code>sun</code> and <code>skyl</code>.</td></tr>
+              <tr><td><code>exposure=applied</code> and <code>tone=curve</code> in RenderParams</td><td>Captured with Auto exposure. Color stores the film-curve output itself, a different encoding from fixed-exposure captures. Do not mix the two without converting one of them.</td></tr>
               <tr><td>Night capture in Rain, Snow or Fog made before 12 October 2026 (no manifest key; a row without <code>sun</code> in RenderParams is older still)</td><td>The sky dome kept its daytime colors, a blue-orange sky with a bright sun disc above a night scene, and the shade was lit more than the Night Lighting standard says. Do not use these as night data.</td></tr>
             </tbody>
           </table>
